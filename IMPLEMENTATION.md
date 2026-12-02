@@ -4,8 +4,8 @@ From the repo root, install rosbags in your environment.
 
 ```bash
 python -m pip install rosbags
-python -B -m unittest discover -s portfolio -v
-python portfolio/bag_qa.py /path/to/camera.bag portfolio/topic_thresholds.json
+python -B -m unittest discover -s . -v
+python bag_qa.py /path/to/camera.bag topic_thresholds.json
 ```
 
 Thresholds and report timestamps are integer nanoseconds. A gap reports the two adjacent message record times when their difference exceeds the topic threshold. ROS 1 bag record times are used directly; message header stamps are not decoded. Archive systems such as MARV can associate the report with the original path and file hash. The test generates ROS 1 bag inputs with the writer. MARV site deployment and ROS 2 storage formats are outside this test.
