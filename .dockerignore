@@ -1,0 +1,11 @@
+*
+!.docker
+!CHANGES.rst
+!CONTRIBUTING.rst
+!code
+!dist
+!docs
+!requirements
+!scripts
+!sites/example/marv.conf
+!tutorial

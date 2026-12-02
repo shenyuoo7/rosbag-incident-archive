@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#
+# Copyright 2016 - 2018  Ternaris.
+# SPDX-License-Identifier: AGPL-3.0-only
+
+set -e
+
+usage() {
+    echo
+    echo "Usage: setup-venv REQUIREMENTS TARGET"
+    echo
+    echo "Example: ./scripts/setup-venv requirements/marv-robotics.txt venv"
+    echo
+    exit 1
+}
+
+REQUIREMENTS="$1"; shift || usage
+TARGET="$1"; shift || usage
+EXTRA_CODE="$1"  # intentionally undocumented and subject to change
+if [[ -n "$EXTRA_CODE" ]]; then
+    EXTRA_CODE="$(realpath "$EXTRA_CODE")"
+fi
+[[ ! -d "$TARGET" ]] || (echo "The target directory must not exist, yet."; exit 1)
+PIP_ARGS=${PIP_ARGS:--e}  # develop install by default
+
+REQUIREMENTS="$(realpath "$REQUIREMENTS")"
+TARGET="$(realpath "$TARGET")"
+
+cd "$(dirname "$(realpath "$0")")"/..
+
+./scripts/fetch-deps
+
+export PIP_DISABLE_PIP_VERSION_CHECK=1
+
+python3.8 -m venv "$TARGET"
+"$TARGET"/bin/pip install -Ur requirements/venv.txt
+"$TARGET"/bin/pip install -Uc requirements/marv.txt cython
+"$TARGET"/bin/pip install -Ur requirements/marv.txt
+"$TARGET"/bin/pip install -Ur "$REQUIREMENTS"
+"$TARGET"/bin/pip install opencv-python-headless==4.3.0.36
+"$TARGET"/bin/pip install -Ur requirements/develop.txt
+
+# Install all python distributions directly in code
+find code -maxdepth 2 -name setup.py -execdir "$TARGET"/bin/pip install --no-deps $PIP_ARGS . \;
+
+if [[ -n "$EXTRA_CODE" ]]; then
+    find "$EXTRA_CODE" -maxdepth 2 -name setup.py -execdir "$TARGET"/bin/pip install --no-deps $PIP_ARGS . \;
+fi

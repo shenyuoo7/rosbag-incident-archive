@@ -1,0 +1,490 @@
+{
+  "hodge": {
+    "acl": [
+      "comment",
+      "download_raw",
+      "list",
+      "read",
+      "tag"
+    ],
+    "all_known": {
+      "f_divisors": [],
+      "f_node_test": [],
+      "f_status": [
+        "error",
+        "missing",
+        "outdated",
+        "pending"
+      ],
+      "f_tags": []
+    },
+    "compare": false,
+    "filters": {
+      "title": "Filter",
+      "widget": {
+        "filters": [
+          {
+            "constraints": null,
+            "key": "f_name",
+            "operators": [
+              "substring"
+            ],
+            "title": "Name",
+            "value_type": "string"
+          },
+          {
+            "constraints": null,
+            "key": "f_setid",
+            "operators": [
+              "startswith"
+            ],
+            "title": "Set Id",
+            "value_type": "string"
+          },
+          {
+            "constraints": null,
+            "key": "f_size",
+            "operators": [
+              "lt",
+              "le",
+              "eq",
+              "ne",
+              "ge",
+              "gt"
+            ],
+            "title": "Size",
+            "value_type": "filesize"
+          },
+          {
+            "constraints": [
+              "error",
+              "missing",
+              "outdated",
+              "pending"
+            ],
+            "key": "f_status",
+            "operators": [
+              "any",
+              "all"
+            ],
+            "title": "Status",
+            "value_type": "subset"
+          },
+          {
+            "constraints": [],
+            "key": "f_tags",
+            "operators": [
+              "any",
+              "all"
+            ],
+            "title": "Tags",
+            "value_type": "subset"
+          },
+          {
+            "constraints": null,
+            "key": "f_comments",
+            "operators": [
+              "substring"
+            ],
+            "title": "Comments",
+            "value_type": "string"
+          },
+          {
+            "constraints": null,
+            "key": "f_files",
+            "operators": [
+              "substring_any"
+            ],
+            "title": "File paths",
+            "value_type": "string"
+          },
+          {
+            "constraints": null,
+            "key": "f_time_added",
+            "operators": [
+              "lt",
+              "le",
+              "eq",
+              "ne",
+              "ge",
+              "gt"
+            ],
+            "title": "Added",
+            "value_type": "datetime"
+          },
+          {
+            "constraints": null,
+            "key": "f_time_mtime",
+            "operators": [
+              "lt",
+              "le",
+              "eq",
+              "ne",
+              "ge",
+              "gt"
+            ],
+            "title": "Mtime",
+            "value_type": "datetime"
+          },
+          {
+            "constraints": [],
+            "key": "f_divisors",
+            "operators": [
+              "any",
+              "all"
+            ],
+            "title": "Divisors",
+            "value_type": "subset"
+          },
+          {
+            "constraints": [],
+            "key": "f_node_test",
+            "operators": [
+              "any"
+            ],
+            "title": "Test node",
+            "value_type": "subset"
+          }
+        ],
+        "type": "filter"
+      }
+    },
+    "listing": {
+      "title": "Data sets (0 found)",
+      "widget": {
+        "data": {
+          "columns": [
+            {
+              "align": "left",
+              "formatter": "route",
+              "id": "name",
+              "list": false,
+              "sortkey": "title",
+              "title": "Name"
+            },
+            {
+              "align": "right",
+              "formatter": "filesize",
+              "id": "size",
+              "list": false,
+              "sortkey": null,
+              "title": "Size"
+            },
+            {
+              "align": "center",
+              "formatter": "icon",
+              "id": "status",
+              "list": true,
+              "sortkey": null,
+              "title": "Status"
+            },
+            {
+              "align": "left",
+              "formatter": "pill",
+              "id": "tags",
+              "list": true,
+              "sortkey": null,
+              "title": "Tags"
+            },
+            {
+              "align": "left",
+              "formatter": "datetime",
+              "id": "time_added",
+              "list": false,
+              "sortkey": null,
+              "title": "Added"
+            },
+            {
+              "align": "left",
+              "formatter": "datetime",
+              "id": "time_mtime",
+              "list": false,
+              "sortkey": null,
+              "title": "Mtime"
+            },
+            {
+              "align": "right",
+              "formatter": "int",
+              "id": "node_test",
+              "list": false,
+              "sortkey": null,
+              "title": "Test"
+            }
+          ],
+          "rows": [],
+          "sortcolumn": 0,
+          "sortorder": "ascending"
+        },
+        "type": "table"
+      }
+    },
+    "summary_config": {
+      "items": [
+        {
+          "formatter": "int",
+          "function": [
+            "len",
+            {}
+          ],
+          "id": "datasets",
+          "islist": false,
+          "title": "datasets"
+        },
+        {
+          "formatter": "filesize",
+          "function": [
+            "sum",
+            [
+              "map",
+              {},
+              [
+                "idx",
+                "size"
+              ],
+              0
+            ]
+          ],
+          "id": "size",
+          "islist": false,
+          "title": "size"
+        }
+      ],
+      "title": "Summary"
+    }
+  },
+  "podge": {
+    "acl": [
+      "comment",
+      "download_raw",
+      "list",
+      "read",
+      "tag"
+    ],
+    "all_known": {
+      "f_divisors": [],
+      "f_status": [
+        "error",
+        "missing",
+        "outdated",
+        "pending"
+      ],
+      "f_tags": []
+    },
+    "compare": false,
+    "filters": {
+      "title": "Filter",
+      "widget": {
+        "filters": [
+          {
+            "constraints": null,
+            "key": "f_name",
+            "operators": [
+              "substring"
+            ],
+            "title": "Name",
+            "value_type": "string"
+          },
+          {
+            "constraints": null,
+            "key": "f_setid",
+            "operators": [
+              "startswith"
+            ],
+            "title": "Set Id",
+            "value_type": "string"
+          },
+          {
+            "constraints": null,
+            "key": "f_size",
+            "operators": [
+              "lt",
+              "le",
+              "eq",
+              "ne",
+              "ge",
+              "gt"
+            ],
+            "title": "Size",
+            "value_type": "filesize"
+          },
+          {
+            "constraints": [
+              "error",
+              "missing",
+              "outdated",
+              "pending"
+            ],
+            "key": "f_status",
+            "operators": [
+              "any",
+              "all"
+            ],
+            "title": "Status",
+            "value_type": "subset"
+          },
+          {
+            "constraints": [],
+            "key": "f_tags",
+            "operators": [
+              "any",
+              "all"
+            ],
+            "title": "Tags",
+            "value_type": "subset"
+          },
+          {
+            "constraints": null,
+            "key": "f_comments",
+            "operators": [
+              "substring"
+            ],
+            "title": "Comments",
+            "value_type": "string"
+          },
+          {
+            "constraints": null,
+            "key": "f_files",
+            "operators": [
+              "substring_any"
+            ],
+            "title": "File paths",
+            "value_type": "string"
+          },
+          {
+            "constraints": null,
+            "key": "f_time_added",
+            "operators": [
+              "lt",
+              "le",
+              "eq",
+              "ne",
+              "ge",
+              "gt"
+            ],
+            "title": "Added",
+            "value_type": "datetime"
+          },
+          {
+            "constraints": null,
+            "key": "f_time_mtime",
+            "operators": [
+              "lt",
+              "le",
+              "eq",
+              "ne",
+              "ge",
+              "gt"
+            ],
+            "title": "Mtime",
+            "value_type": "datetime"
+          },
+          {
+            "constraints": [],
+            "key": "f_divisors",
+            "operators": [
+              "any",
+              "all"
+            ],
+            "title": "Divisors",
+            "value_type": "subset"
+          }
+        ],
+        "type": "filter"
+      }
+    },
+    "listing": {
+      "title": "Data sets (0 found)",
+      "widget": {
+        "data": {
+          "columns": [
+            {
+              "align": "left",
+              "formatter": "route",
+              "id": "name",
+              "list": false,
+              "sortkey": "title",
+              "title": "Name"
+            },
+            {
+              "align": "right",
+              "formatter": "filesize",
+              "id": "size",
+              "list": false,
+              "sortkey": null,
+              "title": "Size"
+            },
+            {
+              "align": "center",
+              "formatter": "icon",
+              "id": "status",
+              "list": true,
+              "sortkey": null,
+              "title": "Status"
+            },
+            {
+              "align": "left",
+              "formatter": "pill",
+              "id": "tags",
+              "list": true,
+              "sortkey": null,
+              "title": "Tags"
+            },
+            {
+              "align": "left",
+              "formatter": "datetime",
+              "id": "time_added",
+              "list": false,
+              "sortkey": null,
+              "title": "Added"
+            },
+            {
+              "align": "left",
+              "formatter": "datetime",
+              "id": "time_mtime",
+              "list": false,
+              "sortkey": null,
+              "title": "Mtime"
+            }
+          ],
+          "rows": [],
+          "sortcolumn": 0,
+          "sortorder": "ascending"
+        },
+        "type": "table"
+      }
+    },
+    "summary_config": {
+      "items": [
+        {
+          "formatter": "int",
+          "function": [
+            "len",
+            {}
+          ],
+          "id": "datasets",
+          "islist": false,
+          "title": "datasets"
+        },
+        {
+          "formatter": "filesize",
+          "function": [
+            "sum",
+            [
+              "map",
+              {},
+              [
+                "idx",
+                "size"
+              ],
+              0
+            ]
+          ],
+          "id": "size",
+          "islist": false,
+          "title": "size"
+        }
+      ],
+      "title": "Summary"
+    }
+  }
+}

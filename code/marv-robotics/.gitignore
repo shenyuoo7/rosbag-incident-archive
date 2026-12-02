@@ -1,0 +1,14 @@
+*.egg-info
+*.py[co]
+*.sw[op]
+.*.sw[op]
+*~
+.*~
+__pycache__/
+/.coverage
+/.eggs
+/.venv*/
+/cover
+/build
+/dist
+/venv

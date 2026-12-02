@@ -1,0 +1,16 @@
+*.egg-info
+*.py[co]
+*~
+.*~
+__pycache__/
+/.coverage
+/.eggs
+/.venv*/
+/cover
+/build
+/dist
+/docs/_build/
+/marv_node/testing/_robotics_tests/data/
+/marv/app/docs/
+/marv/app/static/
+/venv
