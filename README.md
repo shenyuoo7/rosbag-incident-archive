@@ -20,8 +20,4 @@ python -B -m unittest discover -s . -v
 
 - [查看核心源码 · bag_qa.py](project-extensions/rosbag-incident-archive/bag_qa.py)
 - [rosbag读取](code/marv-robotics/marv_robotics/bag.py) · [索引与服务](code/marv) · [站点配置](sites) · [使用示例](tutorial)
-- [接口、输入格式与示例](project-extensions/rosbag-incident-archive/IMPLEMENTATION.md)
-
-## 开源组件与许可
-
-MARV Robotics 提供ROS 数据包读取与索引。 [MARV Robotics 固定版本](https://github.com/ternaris/marv-robotics/tree/473ca28d85ac55a7190edaa19347936ce3a6553a) · [构建文档](README.rst) · [许可说明](LICENSE.txt)
+- [接口、输入格式与示例](project-extensions/rosbag-incident-archive/IMPLEMENTATION.md) · [MARV Robotics 工程文档](README.rst)
